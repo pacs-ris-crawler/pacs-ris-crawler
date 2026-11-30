@@ -1,54 +1,19 @@
-mova package
-============
+Receiver source map
+===================
 
-Submodules
-----------
+The receiver replaces the package formerly documented as ``mova``.
 
-mova.app module
----------------
+Download and transfer jobs
+--------------------------
 
-.. automodule:: mova.app
-   :members:
-   :undoc-members:
-   :show-inheritance:
+``app.py`` exposes the download and transfer routes. ``job.py`` queues work
+through RQ and constructs DCMTK commands for DIMSE operations.
 
-mova.config module
-------------------
+DICOMweb
+--------
 
-.. automodule:: mova.config
-   :members:
-   :undoc-members:
-   :show-inheritance:
+``dicomweb.py`` handles DICOMweb query and retrieval. See
+``default_config.py`` for receiver settings and :ref:`interface-to-pacs` for
+deployment context.
 
-mova.default\_config module
----------------------------
-
-.. automodule:: mova.default_config
-   :members:
-   :undoc-members:
-   :show-inheritance:
-
-mova.executor module
---------------------
-
-.. automodule:: mova.executor
-   :members:
-   :undoc-members:
-   :show-inheritance:
-
-mova.job module
----------------
-
-.. automodule:: mova.job
-   :members:
-   :undoc-members:
-   :show-inheritance:
-
-
-Module contents
----------------
-
-.. automodule:: mova
-   :members:
-   :undoc-members:
-   :show-inheritance:
+`Browse the receiver package <https://github.com/pacs-ris-crawler/pacs-ris-crawler/tree/HEAD/receiver/receiver>`__

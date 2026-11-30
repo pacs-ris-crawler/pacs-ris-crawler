@@ -1,7 +1,10 @@
-mova
-====
+Receiver
+========
+
+The receiver retrieves DICOM images and sends studies or series to configured
+destinations. The Python package lives in ``receiver/receiver/``.
 
 .. toctree::
-   :maxdepth: 4
+   :maxdepth: 1
 
    mova

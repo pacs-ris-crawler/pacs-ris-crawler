@@ -1,78 +1,17 @@
-crawler package
-===============
+Crawler source map
+==================
 
-Submodules
-----------
+Querying PACS
+-------------
 
-crawler.app module
+``command.py`` builds DCMTK C-FIND commands, ``dicom.py`` parses results, and
+``query.py`` looks up studies and series. Accession-based indexing and prefetch
+start in ``accession.py`` and ``ris_pacs_merge_upload.py``.
+
+Building the index
 ------------------
 
-.. automodule:: crawler.app
-   :members:
-   :undoc-members:
-   :show-inheritance:
+``convert.py`` groups PACS metadata into study documents with nested series and
+merges in RIS reports. ``writer.py`` writes intermediate query results.
 
-crawler.command module
-----------------------
-
-.. automodule:: crawler.command
-   :members:
-   :undoc-members:
-   :show-inheritance:
-
-crawler.config module
----------------------
-
-.. automodule:: crawler.config
-   :members:
-   :undoc-members:
-   :show-inheritance:
-
-crawler.convert module
-----------------------
-
-.. automodule:: crawler.convert
-   :members:
-   :undoc-members:
-   :show-inheritance:
-
-crawler.dicom module
---------------------
-
-.. automodule:: crawler.dicom
-   :members:
-   :undoc-members:
-   :show-inheritance:
-
-crawler.executor module
------------------------
-
-.. automodule:: crawler.executor
-   :members:
-   :undoc-members:
-   :show-inheritance:
-
-crawler.query module
---------------------
-
-.. automodule:: crawler.query
-   :members:
-   :undoc-members:
-   :show-inheritance:
-
-crawler.writer module
----------------------
-
-.. automodule:: crawler.writer
-   :members:
-   :undoc-members:
-   :show-inheritance:
-
-
-Module contents
----------------
-
-.. automodule:: crawler
-   :members:
-   :undoc-members:
-   :show-inheritance:
+`Browse the crawler package <https://github.com/pacs-ris-crawler/pacs-ris-crawler/tree/HEAD/crawler/crawler>`__

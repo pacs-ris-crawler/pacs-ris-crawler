@@ -7,7 +7,8 @@ solution developed for the clinic of
 [Radiology & Nuclear Medicine](https://www.unispital-basel.ch/en/ueber-uns/bereiche/medizinische-querschnittsfunktionen/kliniken-institute-abteilungen/radiology-department/kliniken-institute/radiology-nuclear-medicine-clinic/) 
 at the  [University Hospital Basel](https://www.unispital-basel.ch/en/).
 
-The documentation can be found at: https://pacs-ris-crawler.github.io/
+Read the [user and developer documentation](https://pacs-ris-crawler.github.io/),
+or see [how to build the documentation locally](docs/README.md).
 
 ## How to cite
 
@@ -16,10 +17,6 @@ If you use PACScrawler in your research, please cite:
 Cyriac, J., Indrakanti, A.K., Wasserthal, J. et al. Technical Developments in Radiology: Enhancing Research Workflows with PACScrawler. J Digit Imaging. Inform. med. (2026). https://doi.org/10.1007/s10278-026-02130-8
 
 ## Requirements
-* python 3.9
-* solr 7.7 (for now)
 
-## How is the data populated?
-Via cron and root account (that is questionable)
-`0 1 * * * /var/www/env3.6_meta/bin/python /var/www/pacs-ris-crawler/crawler/cron-daily-upload.py --host localhost --port 5009 > /var/log/cron-daily-upload.log 2>&1`
-
+See the [installation guide](https://pacs-ris-crawler.github.io/install.html)
+and the [Solr setup notes](installation/solr/README.md).

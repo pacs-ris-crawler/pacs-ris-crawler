@@ -1,33 +1,32 @@
 Introduction
-=============================
-What is the PACS-RIS Crawler?
+============
+
+PACS-RIS Crawler is an open-source tool for finding radiology research cohorts.
+It joins imaging study and series metadata from a picture archiving and
+communication system (PACS) with report text from a radiology information
+system (RIS).
 
 Why is this tool necessary?
 ---------------------------
 
-The usual usecase for PACS/RIS is single patient-oriented. This is sufficient
-for the clinical routine. In the research setting, where patients cohorts are
-the unit of work getting the data for the cohorts is cumbersome and very
-time consuming. Exams are loaded one by one in the PACS and if it matches the
-research criteria they are included in the cohort.
+Clinical imaging systems are usually organized around one patient or exam at
+a time. For research, you often need to find many studies that meet the same
+criteria. Instead of opening each exam individually, you can filter by imaging
+metadata and search report text in the same query. For example, you could
+look for wrist radiographs with reports that mention a fracture, then review the
+matching studies for eligibility.
 
-With the PACS-Ris tool it is possible to search all exams at once with the
-corresponding RIS Report. So finding all x-ray images with a e.g.
-wrist fracture now takes only seconds instead of days.
+How does it work
+----------------
+
+The **crawler** queries PACS and joins study metadata with RIS reports in a
+Solr index. The **web app** lets users search that index and export results.
+When configured, the **receiver** retrieves images or transfers them to an
+approved DICOM destination. See the :doc:`systems overview <overview>` for the
+full workflow.
 
 How to cite
 -----------
 
-If you use PACScrawler in your research, please cite:
-
-Cyriac, J., Indrakanti, A.K., Wasserthal, J. et al. Technical Developments in Radiology: Enhancing Research Workflows with PACScrawler. J Digit Imaging. Inform. med. (2026). https://doi.org/10.1007/s10278-026-02130-8
-
-
-How does it work
-------------------
-
-The PACS-RIS Crawler consists of mainly three modules. The crawler modules is
-reponsible to querying the PACS and RIS for data and storing them. The web
-frontend is web application which is the main user interface for the doctor.
-The receiver module is responsible for retrieving the images from the PACS.
-
+If you use PACScrawler in your research, see :doc:`publication` for the article,
+DOI, and BibTeX citation.

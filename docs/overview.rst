@@ -1,16 +1,38 @@
-Systems Overview
+Systems overview
 ================
+
+PACS-RIS Crawler uses three Flask services: the crawler builds the search index,
+the web app queries it, and the optional receiver handles image retrieval and
+transfer.
 
 Data collection
 ---------------
 
-All the patient imaging metadata is retrieved with a batch process from the PACS. That’s information about the patient and the exams. This includeds e.g. modality and series information. In a second step the information is merged with the RIS Report, based on the accession number and sent to Apache Solr. Solr is a search server with a REST API. It allows to query on all stored attributes and text with advanced full-text search like wildcards and range queries.
+1. The crawler queries PACS for study and series metadata using DICOM C-FIND.
+2. It joins imaging metadata with the corresponding RIS report by accession
+   number.
+3. It writes the merged records to Apache Solr. Studies are indexed as parent
+   documents, with series indexed as nested child documents.
+
+Indexing and prefetch tasks can be queued with Redis and RQ.
 
 User interface
 --------------
 
-As the default interface to Apache Solr is not very user friendly a web application was build on top of it. It is a Python web application, the Backend is build with the Flask microframework and a HTML/JS/jQuery Frontend. It is a user friendly interface which is self explanatory. All the possible search fields are visible and e.g. multiple choice options are presented as HTML checkboxes. On the search result the user has the option to send to data to another PACS node in the network, download the images for further processing or to export the result as Excel for e.g. statistical analysis.
+The web app queries Solr. Researchers can combine metadata filters with report
+text search, review matching studies and series, and export results as a
+spreadsheet. Download and transfer controls are shown only when those options
+are enabled in the deployment.
 
 Receiving images
 ----------------
-TBD
+
+The receiver queues image jobs separately from indexing. Depending on the
+deployment, it can retrieve DICOM objects from PACS using C-MOVE (via DCMTK) or
+DICOMweb. Users can also request transfers to configured DICOM destinations.
+
+.. important::
+
+   The Solr index, exports, and DICOM files can contain identifiable patient
+   data. Restrict access to the services and their storage and follow your
+   institution's approval and data-handling requirements.

@@ -1,110 +1,19 @@
-meta package
-============
+Web app source map
+==================
 
-Submodules
-----------
+The web app replaces the package formerly documented as ``meta``.
 
-meta.app module
----------------
-
-.. automodule:: meta.app
-   :members:
-   :undoc-members:
-   :show-inheritance:
-
-meta.config module
+Search and filters
 ------------------
 
-.. automodule:: meta.config
-   :members:
-   :undoc-members:
-   :show-inheritance:
+``query.py`` builds the Solr request from the form's search terms and filters,
+and ``solr.py`` builds the endpoint URLs.
 
-meta.convert module
--------------------
-
-.. automodule:: meta.convert
-   :members:
-   :undoc-members:
-   :show-inheritance:
-
-meta.default\_config module
----------------------------
-
-.. automodule:: meta.default_config
-   :members:
-   :undoc-members:
-   :show-inheritance:
-
-meta.paging module
+Routes and exports
 ------------------
 
-.. automodule:: meta.paging
-   :members:
-   :undoc-members:
-   :show-inheritance:
+``app.py`` loads configuration and defines template filters. ``views.py``
+handles search and export requests and sends download or transfer requests to
+the receiver when those features are configured.
 
-meta.query module
------------------
-
-.. automodule:: meta.query
-   :members:
-   :undoc-members:
-   :show-inheritance:
-
-meta.query\_all module
-----------------------
-
-.. automodule:: meta.query_all
-   :members:
-   :undoc-members:
-   :show-inheritance:
-
-meta.query\_param module
-------------------------
-
-.. automodule:: meta.query_param
-   :members:
-   :undoc-members:
-   :show-inheritance:
-
-meta.solr module
-----------------
-
-.. automodule:: meta.solr
-   :members:
-   :undoc-members:
-   :show-inheritance:
-
-meta.statistics module
-----------------------
-
-.. automodule:: meta.statistics
-   :members:
-   :undoc-members:
-   :show-inheritance:
-
-meta.terms module
------------------
-
-.. automodule:: meta.terms
-   :members:
-   :undoc-members:
-   :show-inheritance:
-
-meta.views module
------------------
-
-.. automodule:: meta.views
-   :members:
-   :undoc-members:
-   :show-inheritance:
-
-
-Module contents
----------------
-
-.. automodule:: meta
-   :members:
-   :undoc-members:
-   :show-inheritance:
+`Browse the web package <https://github.com/pacs-ris-crawler/pacs-ris-crawler/tree/HEAD/web/web>`__
